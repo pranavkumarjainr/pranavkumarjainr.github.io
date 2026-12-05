@@ -101,7 +101,7 @@
   :root[data-theme="dark"] .theme-btn .i-moon { display: none; }
 
   *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
     background: var(--bg);
@@ -205,27 +205,19 @@
 
   /* ---------- Marquee ---------- */
   .marquee { border-block: 1px solid var(--line); background: var(--band); overflow: hidden; padding: 1.15rem 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-  .marquee-track { display: flex; width: max-content; animation: marquee 55s linear infinite; }
-  .marquee:hover .marquee-track { animation-play-state: paused; }
+  .marquee-track { display: flex; width: max-content; will-change: transform; }
+  .marquee { cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+  .marquee.dragging { cursor: grabbing; }
   .marquee ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; }
   .marquee li { font-family: var(--serif); font-size: clamp(1.35rem, 2.4vw, 1.9rem); color: var(--ink-2); white-space: nowrap; display: flex; align-items: center; }
   .marquee li:nth-child(even) { font-style: italic; color: var(--ink); }
   .marquee li::after { content: "✦"; font-size: .7rem; color: var(--accent); margin: 0 1.6rem; font-style: normal; }
-  @keyframes marquee { to { transform: translateX(-50%); } }
 
-  /* ---------- Stats ---------- */
-  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
-  .stat { padding: clamp(2rem, 4vw, 3rem) clamp(1rem, 2vw, 2rem); border-right: 1px solid var(--line); }
-  .stat:first-child { padding-left: 0; }
-  .stat:last-child { border-right: 0; }
-  .stat-num { font-family: var(--serif); font-size: clamp(2.6rem, 5vw, 4.2rem); line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-  .stat-num .u { color: var(--accent); }
-  .stat-label { margin: .8rem 0 0; color: var(--muted); font-size: .92rem; line-height: 1.5; max-width: 24ch; }
 
   /* ---------- Sections ---------- */
-  .section { padding: clamp(5rem, 11vw, 9.5rem) 0; position: relative; }
+  .section { --sec-pad: clamp(4rem, 8vw, 6.5rem); padding: var(--sec-pad) 0; position: relative; scroll-margin-top: calc(88px - var(--sec-pad)); }
   .section + .section { border-top: 1px solid var(--line); }
-  .section-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 1.5rem 2rem; margin-bottom: clamp(2.5rem, 6vw, 4.5rem); align-items: end; }
+  .section-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 1.5rem 2rem; margin-bottom: clamp(2rem, 4.5vw, 3.5rem); align-items: end; }
   .kicker { font-family: var(--mono); font-size: .76rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); display: flex; align-items: center; gap: .8rem; margin: 0; }
   .kicker::before { content: ""; width: 28px; height: 1px; background: currentColor; }
   .h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.4rem, 5.6vw, 4.4rem); line-height: 1; letter-spacing: -.02em; margin: 0; }
@@ -306,12 +298,12 @@
 
   /* ---------- Skills ---------- */
   .skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-  .skill { padding: clamp(1.5rem, 3vw, 2.4rem); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background-color .4s; }
+  .skill { padding: clamp(1.25rem, 2.2vw, 1.8rem); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background-color .4s; }
   .skill:hover { background: var(--surface); }
-  .skill h3 { font-family: var(--serif); font-weight: 400; font-size: 1.85rem; line-height: 1.05; margin: 0 0 1.1rem; }
+  .skill h3 { font-family: var(--serif); font-weight: 400; font-size: 1.85rem; line-height: 1.05; margin: 0 0 .8rem; }
   .skill h3 em { color: var(--accent); }
-  .skill-n { font-family: var(--mono); font-size: .7rem; color: var(--muted); letter-spacing: .12em; display: block; margin-bottom: 1.4rem; }
-  .flow { list-style: none; margin: 0; padding: 0; color: var(--ink-2); font-size: .97rem; line-height: 1.9; }
+  .skill-n { font-family: var(--mono); font-size: .7rem; color: var(--muted); letter-spacing: .12em; display: block; margin-bottom: 1rem; }
+  .flow { list-style: none; margin: 0; padding: 0; color: var(--ink-2); font-size: .97rem; line-height: 1.8; }
   .flow li { display: inline; }
   .flow li + li::before { content: " · "; color: var(--accent); padding: 0 .15rem; }
 
@@ -337,7 +329,7 @@
   .cert a svg { width: 12px; height: 12px; }
 
   /* ---------- Contact ---------- */
-  .contact { text-align: center; padding: clamp(6rem, 13vw, 11rem) 0; overflow: hidden; }
+  .contact { text-align: center; --sec-pad: clamp(5rem, 10vw, 8rem); overflow: hidden; }
   .contact .kicker { justify-content: center; }
   .contact .kicker::after { content: ""; width: 28px; height: 1px; background: currentColor; }
   .contact-title { font-family: var(--serif); font-weight: 400; font-size: clamp(3rem, 9vw, 7.6rem); line-height: .95; letter-spacing: -.025em; margin: 1.6rem auto 1.6rem; max-width: 12ch; }
@@ -385,11 +377,6 @@
     #graph { -webkit-mask-image: radial-gradient(ellipse 90% 45% at 60% 22%, #000 20%, transparent 80%); mask-image: radial-gradient(ellipse 90% 45% at 60% 22%, #000 20%, transparent 80%); }
     .display { margin-top: 2.4rem; }
     .scroll-cue { display: none; }
-    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .stat { padding-inline: 0 1rem; }
-    .stat:nth-child(2) { border-right: 0; padding-left: 1rem; }
-    .stat:nth-child(4) { padding-left: 1rem; }
-    .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
     .section-head, .about-grid, .job, .cred-grid { grid-template-columns: 1fr; }
     .about-statement { position: static; }
     .job-when { padding-top: 0; }
@@ -405,14 +392,12 @@
     .cert-badge { width: 36px; height: 36px; }
     .cert a { grid-column: 2; justify-self: start; }
     .brand .brand-name { display: none; }
-    .stat-label { font-size: .84rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
     .js .reveal { opacity: 1; transform: none; }
     .js .display .line > span { transform: none; }
-    .marquee-track { animation: none; flex-wrap: wrap; }
   }
 </style>
 </head>
@@ -531,15 +516,6 @@
     </div>
   </div>
 
-  <!-- ============ STATS ============ -->
-  <div class="container">
-    <div class="stats" role="list">
-      <div class="stat reveal" role="listitem"><div class="stat-num"><span data-count="20000">20,000</span><span class="u">+</span></div><p class="stat-label">video ad creatives processed by Python pipelines at tvScientific</p></div>
-      <div class="stat reveal" role="listitem" style="--d:1"><div class="stat-num"><span class="u">~</span><span data-count="60">60</span><span class="u">%</span></div><p class="stat-label">faster SQL metadata lookups after optimization</p></div>
-      <div class="stat reveal" role="listitem" style="--d:2"><div class="stat-num"><span data-count="10000">10,000</span><span class="u">+</span></div><p class="stat-label">financial records cleaned and consolidated for a nonprofit</p></div>
-      <div class="stat reveal" role="listitem" style="--d:3"><div class="stat-num"><span data-count="38000">38,000</span><span class="u">+</span></div><p class="stat-label">loan records analyzed in a Power BI risk dashboard</p></div>
-    </div>
-  </div>
 
   <!-- ============ ABOUT ============ -->
   <section class="section" id="about" aria-labelledby="about-title">
@@ -880,27 +856,6 @@
     reveals.forEach(function (el) { el.classList.add('in'); });
   }
 
-  /* ---------- count-up ---------- */
-  var counters = document.querySelectorAll('[data-count]');
-  function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
-  if ('IntersectionObserver' in window && !reduceMQ.matches) {
-    var cio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        cio.unobserve(e.target);
-        var el = e.target, target = +el.getAttribute('data-count'), t0 = null, dur = 1600;
-        function tick(t) {
-          if (!t0) t0 = t;
-          var p = Math.min(1, (t - t0) / dur), eased = 1 - Math.pow(1 - p, 4);
-          el.textContent = fmt(target * eased);
-          if (p < 1) requestAnimationFrame(tick);
-        }
-        el.textContent = '0';
-        requestAnimationFrame(tick);
-      });
-    }, { threshold: 0.5 });
-    counters.forEach(function (el) { cio.observe(el); });
-  }
 
   /* ---------- active nav link ---------- */
   if ('IntersectionObserver' in window) {
@@ -939,6 +894,47 @@
   });
 
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ---------- skills strip: drifts on its own, and can be dragged, swiped or trackpad-scrolled ---------- */
+  (function () {
+    var mq = document.querySelector('.marquee');
+    if (!mq) return;
+    var track = mq.querySelector('.marquee-track');
+    var half = 0, off = 0, last = 0, holdUntil = 0, drag = null, inView = true, raf = 0;
+    function norm() { if (half > 0) off = ((off % half) + half) % half; }
+    function apply() { track.style.transform = 'translate3d(' + (-off).toFixed(2) + 'px,0,0)'; }
+    function measure() { half = track.scrollWidth / 2; norm(); apply(); }
+    function hold(ms) { holdUntil = performance.now() + ms; }
+    mq.addEventListener('wheel', function (e) {
+      var dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+      if (!dx) return;
+      e.preventDefault(); off += dx; norm(); apply(); hold(1500);
+    }, { passive: false });
+    mq.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      drag = { x: e.clientX, off: off };
+      mq.classList.add('dragging');
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      off = drag.off - (e.clientX - drag.x); norm(); apply(); hold(1500);
+    });
+    function end() { if (!drag) return; drag = null; mq.classList.remove('dragging'); hold(1200); }
+    window.addEventListener('pointerup', end);
+    window.addEventListener('pointercancel', end);
+    function tick(t) {
+      var dt = last ? Math.min(50, t - last) : 0; last = t;
+      if (!drag && t > holdUntil) { off += dt * 0.04; norm(); apply(); }
+      raf = requestAnimationFrame(tick);
+    }
+    function start() { if (!raf && inView && !reduceMQ.matches && !document.hidden) { last = 0; raf = requestAnimationFrame(tick); } }
+    function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { inView = es[0].isIntersecting; inView ? start() : stop(); }).observe(mq);
+    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+    if (reduceMQ.addEventListener) reduceMQ.addEventListener('change', function () { reduceMQ.matches ? stop() : start(); });
+    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(track); else window.addEventListener('resize', measure);
+    measure(); start();
+  })();
 
   /* ---------- knowledge-graph canvas ---------- */
   var graph = (function () {
